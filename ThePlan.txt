@@ -1,0 +1,92 @@
+We are building an Ecomm Frontend
+
+User Stories:
+
+
+- Search products that you need
+- Register if you don't have an account
+- Login
+- See products details to pick the best one
+- Add to your Cart
+- See your Cart
+- Purchase your Cart
+- track your shipping
+- logout
+
+
+What we are going to do:
+
+land on home page and see a lot of products relevant to previous orders, searches, or cart a 
+Search for specific items
+View list of product search results
+    - The picture
+    - Rating
+    - Pricing
+    - How many orders
+    - button to add to cart
+
+click into product, takes the user to the product detail page
+    - Read product reviews
+    - related products
+    - button to add to cart
+    - product specification
+
+View cart
+    - Display all products added
+    - being able to remove products from cart
+
+Check out
+
+---------------------------
+Navbar component that shows the logo and the routes to the pages of the website
+----------------------------
+
+
+pages:
+    - Register/Login
+        - account management
+
+    - Home: Need to get the product data (Make an API call here)
+        - product list (show product items): Needs the products data (Passed as prop)
+            - product card (show brief info of single item): Need individual product data (Passed as prop)
+                - Add to Cart button: Need product id (passed as prop)
+
+    - Search products Result: API Call search product
+        - filtering categories
+        - sort by 
+        - Search bar to search items. Add to navbar?
+        - product list (show product items): Needs the searched products data (Passed as prop)
+            - product card (show brief info of single item): Need individual product data (Passed as prop)
+                - Add to Cart button: Need product id (passed as prop)
+
+    - Product Detail Page (either needs the product id, or product object)
+        - Display Product information
+            - product details (including category, dimensions, etc)
+            - Add to Cart button: Need product id (passed as prop)
+        - Review List (review information)
+            - Leave review from
+            - review cards
+
+    - View Cart
+        - list of items in cart
+            - cart product cards
+                - quantity adjuster
+                - remove button
+            - total
+            - checkout button
+    
+    - Checkout
+        - Show delivery address
+        - Shipping method from
+        - invoice with total
+        - delivery estimate
+        - order confirmation button
+
+
+    - Favorites Page
+        - list of items favored
+        - product list (show product items): Needs the products data (Passed as prop)
+            - product card (show brief info of single item): Need individual product data (Passed as prop)
+                - Add to Cart button: Need product id (passed as prop)
+
+

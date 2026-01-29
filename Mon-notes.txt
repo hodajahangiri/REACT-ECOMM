@@ -1,0 +1,13 @@
+Fix card buttons, se we don't click into the card details
+
+Cart CartCRUD
+- increment quantity
+- decrement quantity
+- remove item completely
+
+Checkout Screen
+
+Reviews - ProductDetail page
+
+- Toastify give notifications when product is added to cart 
+- React starts

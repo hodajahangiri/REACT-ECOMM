@@ -1,0 +1,8 @@
+.add-to-card-button{
+    width: 70%;
+    margin: 20px;
+    padding: 10px;
+    border: 1px solid rgb(3, 192, 180);
+    background-color: rgb(3, 192, 180);
+    border-radius: 8px;
+}

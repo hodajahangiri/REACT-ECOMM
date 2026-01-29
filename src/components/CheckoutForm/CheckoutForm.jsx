@@ -1,0 +1,72 @@
+import { useState } from "react";
+import { useCart } from "../../contexts/CartContext";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import './CheckoutForm.css';
+
+function CheckoutForm() {
+    const { clearCart } = useCart();
+    const navigate = useNavigate();
+
+    const [formData, setFormData] = useState({
+        cardNumber: "",
+        cardHolder: "",
+        cvv: "",
+        exp: "",
+        addressLine1: "",
+        addressLine2: "",
+        city: "",
+        state: "",
+        zip: "",
+    });
+
+    const [formSubmitted, setFormSubmitted] = useState({});
+
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+        setFormData(prevData => ({ ...prevData, [name]: value }));
+    }
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        console.log(formData);
+        setFormSubmitted(formData);
+        clearCart();
+        setFormData({
+            cardNumber: "",
+            cardHolder: "",
+            cvv: "",
+            exp: "",
+            addressLine1: "",
+            addressLine2: "",
+            city: "",
+            state: "",
+            zip: "",
+        });
+        toast.success("Order added successfully!");
+        navigate('/');
+    }
+
+    return (
+        <form className="checkout-form" onSubmit={handleSubmit}>
+            <fieldset>
+                <legend>Payment Information</legend>
+                <input type="password" name="cardNumber" placeholder='card Number' required value={formData.cardNumber} onChange={handleChange} />
+                <input type="text" name="cardHolder" placeholder='Card holder' required value={formData.cardHolder} onChange={handleChange} />
+                <input type="password" name="cvv" placeholder='Card CVV' required value={formData.cvv} onChange={handleChange} />
+                <input type="text" name="exp" placeholder='exp mm/yy' required value={formData.exp} onChange={handleChange} />
+            </fieldset>
+            <fieldset>
+                <legend>Shipping Information</legend>
+                <input type="text" name="addressLine1" placeholder='Address Line 1' required value={formData.addressLine1} onChange={handleChange} />
+                <input type="text" name="addressLine2" placeholder='Address Line 2' value={formData.addressLine2} onChange={handleChange} />
+                <input type="text" name="city" placeholder='City' required value={formData.city} onChange={handleChange} />
+                <input type="text" name="state" placeholder='State' required value={formData.state} onChange={handleChange} />
+                <input type="text" name="zip" placeholder='Zip' required value={formData.zip} onChange={handleChange} />
+            </fieldset>
+            <button type="submit">Submit</button>
+        </form>
+    )
+}
+
+export default CheckoutForm

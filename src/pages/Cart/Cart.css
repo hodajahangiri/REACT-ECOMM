@@ -1,0 +1,7 @@
+.cartContainer{
+    width:75vw;
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+     gap: 50px;
+}

@@ -1,0 +1,87 @@
+:root {
+    --tea-green: #ccd5aeff;
+    --beige: #e9edc9ff;
+    --cornsilk: #fefae0ff;
+    --papaya-whip: #faedcdff;
+    --light-bronze: #d4a373ff;
+}
+
+.checkout-page-container {
+    min-height: 100vh;
+    background: var(--cornsilk);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 0 32px 0;
+}
+
+.checkout-form {
+    background: var(--beige);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(44, 62, 80, 0.08);
+    padding: 36px 32px 28px 32px;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    opacity: 0.96;
+    transition: opacity 0.5s;
+}
+
+.checkout-form fieldset {
+    border: 1.5px solid var(--tea-green);
+    border-radius: 10px;
+    padding: 18px 16px 14px 16px;
+    margin-bottom: 0;
+    background: var(--cornsilk);
+}
+
+.checkout-form legend {
+    color: var(--light-bronze);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    padding: 0 8px;
+}
+
+.checkout-form input[type="text"],
+.checkout-form input[type="password"] {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px 14px;
+    border: 1px solid var(--tea-green);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: var(--beige);
+    color: #333;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.checkout-form input[type="text"]:focus,
+.checkout-form input[type="password"]:focus {
+    border: 1.5px solid var(--light-bronze);
+    box-shadow: 0 0 0 2px var(--papaya-whip);
+    background: var(--papaya-whip);
+}
+
+.checkout-form button[type="submit"] {
+    background: var(--light-bronze);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 1px 4px rgba(44, 62, 80, 0.07);
+}
+
+.checkout-form button[type="submit"]:hover {
+    background: var(--tea-green);
+    color: var(--light-bronze);
+    transform: translateY(-2px) scale(1.04);
+}
